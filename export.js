@@ -100,7 +100,7 @@
     const pages = [];
     let parts, textLayers, y;
     function newPage() {
-      parts = [`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="${width}" height="${height}" fill="#ffffff"/>`];
+      parts = [`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`];
       textLayers = [];
       pages.push({ parts, textLayers });
       y = top;
@@ -178,8 +178,10 @@
       }
     }
     return { width, height, pages: pages.map(item => {
-      const svg = item.parts.join("") + "</svg>";
-      return { svg, graphics: svg.replace(/<text\b[^>]*>[\s\S]*?<\/text>/g, ""), textLayers: item.textLayers };
+      const body = item.parts.slice(1).join("") + "</svg>";
+      const graphics = (item.parts[0] + body).replace(/<text\b[^>]*>[\s\S]*?<\/text>/g, "");
+      const svg = item.parts[0] + `<rect width="${width}" height="${height}" fill="#ffffff"/>` + body;
+      return { svg, graphics, textLayers: item.textLayers };
     }) };
   }
 

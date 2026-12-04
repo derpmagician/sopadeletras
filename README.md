@@ -30,6 +30,8 @@ En **Fondo y borde de la cuadrícula** puedes elegir sin fondo, un color sólido
 
 En **Exportar** elige la orientación A4 y los márgenes de cada lado (5–40 mm). La opción de solución afecta a PDF, PNG y texto. **Exportar PDF** descarga directamente un documento con texto seleccionable; si se incluye la solución aparece después del pasatiempo. El PDF utiliza la fuente Roboto y una composición adaptada a la página, que puede diferir de la vista previa. Se informa si el texto contiene caracteres que Roboto no admite, por ejemplo ciertos emojis; puedes sustituirlos o usar la exportación de texto o web.
 
+El PDF no añade un rectángulo blanco de fondo a la página, por lo que queda transparente al abrirlo en un editor. El fondo de color o imagen elegido para la cuadrícula se conserva; el PNG mantiene su fondo blanco.
+
 Las descargas de proyecto, PDF, PNG, texto y web usan el título como nombre de archivo, con su extensión correspondiente. Se adaptan los caracteres incompatibles con nombres de archivo y se usa «Pasatiempo» si no queda un título válido.
 
 Para facilitar la edición posterior, cada línea de los títulos se exporta como una secuencia continua de texto sin ajustes de interletraje ni ligaduras. La forma de agrupar el texto al abrir el PDF depende del editor utilizado.
